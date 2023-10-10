@@ -74,7 +74,7 @@ To ensure the security of your website, consider the following points:
 
    Carefully manage and maintain the security seed sent to the client, as it serves as the key for encrypting and decrypting messages. It is used for both the query param and the postMessage. Remember that the postMessage will send an object with a "success" or "error" type.
 
-## Part 3: Examples
+## Part 3: Response
 
 Here are some examples of how to use the Great Solutions iFrame:
 
