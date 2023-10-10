@@ -6,7 +6,7 @@ To implement the iFrame provided by Great Solutions on your test web page, follo
 
 1. **iFrame Implementation URL:**
 
-   Use the following URL to embed the iFrame on your test web page:
+   Use the following URL as an example to embed the iFrame on your test web page:
 
    [https://test-dot-greet-solutions-app.uc.r.appspot.com/test-iframe](https://test-dot-greet-solutions-app.uc.r.appspot.com/test-iframe)
 
