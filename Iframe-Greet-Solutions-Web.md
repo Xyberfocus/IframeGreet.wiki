@@ -17,7 +17,7 @@ To implement the iFrame provided by Great Solutions on your test web page, follo
    Add the following iFrame tag to your HTML code:
 
    ```html
-   <iframe *ngIf="urlIframe" [src]="urlIframe | safe" width="400" height="400" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe src="[URLGreet]" ></iframe>
    ```
 
 3. **URL for iFrame Invocation (urlIframe):**
