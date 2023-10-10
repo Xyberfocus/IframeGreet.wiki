@@ -59,7 +59,7 @@ To ensure the security of your website, consider the following points:
    ```javascript
    import * as CryptoJS from 'crypto-js';
 
-   secretKey = "STORED IN A FILE";
+   secretKey = "ASK TO YOUR GREET ACCOUNT MANAGER";
 
    encrypt(value) {
        return CryptoJS.AES.encrypt(value, this.secretKey.trim()).toString();
