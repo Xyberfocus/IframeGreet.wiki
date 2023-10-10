@@ -1,65 +1,65 @@
-# Documentación Técnica de Great Solutions Iframe
+# Great Solutions iFrame Technical Documentation
 
-## Parte 1: Cómo Invocar el iFrame
+## Part 1: How to Invoke iFrame
 
-Para implementar el iframe proporcionado por Greet Solutions en su página web de pruebas, siga estos pasos:
+To implement the iFrame provided by Great Solutions on your test web page, follow these steps:
 
-1. **URL de Implementación en iFrame:**
+1. **iFrame Implementation URL:**
 
-   Utilice la siguiente URL como ejemplo en una página de ejemplo donde ha sido incrustar el iFrameas:
-   
+   Use the following URL to embed the iFrame on your test web page:
+
    [https://test-dot-greet-solutions-app.uc.r.appspot.com/test-iframe](https://test-dot-greet-solutions-app.uc.r.appspot.com/test-iframe)
 
-   El "Client Token ID" es el identificador del usuario que se registrará.
+   The "Client Token ID" is the identifier of the user to be registered.
 
-2. **Etiqueta del iFrame:**
+2. **iFrame Tag:**
 
-   Agregue la siguiente etiqueta de iFrame en su código HTML:
+   Add the following iFrame tag to your HTML code:
 
    ```html
    <iframe *ngIf="urlIframe" [src]="urlIframe | safe" width="400" height="400" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
    ```
 
-3. **URL para Invocar el iFrame (urlIframe):**
+3. **URL for iFrame Invocation (urlIframe):**
 
-   La URL para invocar el iFrame es la siguiente:
+   The URL to invoke the iFrame is as follows:
 
    ```
-   https://test-dot-greet-solutions-app.uc.r.appspot.com/auth-iframe?id={{CLIENT_ENCRIPTADO}}
+   https://test-dot-greet-solutions-app.uc.r.appspot.com/auth-iframe?id={{CLIENT_ENCRYPTED}}
    ```
 
-   Ejemplo de URL con el "Client Token ID" encriptado:
+   Example URL with the "Client Token ID" encrypted:
 
    ```
    https://test-dot-greet-solutions-app.uc.r.appspot.com/auth-iframe?id=U2FsdGVkX1%2Bu1CBYwd9oBdUl7U%2BkzE%2FuwoInIZjuH3VIfUzDztT2Ol2dzeZEIVIs
    ```
 
-## Parte 2: Seguridad de iFrame Greet
+## Part 2: iFrame Security
 
-Para garantizar la seguridad del sitio web, tenga en cuenta los siguientes puntos:
+To ensure the security of your website, consider the following points:
 
-1. **Encriptación de Parámetros:**
+1. **Parameter Encryption:**
 
-   Todos los parámetros enviados a través de query params deben pasar por el método `encodeURIComponent` en JavaScript. Por ejemplo, si envía el parámetro "id", encripte y codifique como se muestra:
+   All parameters sent via query params should be processed using the JavaScript `encodeURIComponent` method. For example, when sending the "id" parameter, encrypt and encode it as shown:
 
    ```javascript
    {{SITIO_WEB_GREET}}/auth-iframe?id=U2FsdGVkX1%2BOGxBkHRQRnQfK7S4h%2FQH4PYSdZmH%2FrgU%3D
    ```
 
-   Donde "id" es el resultado de:
+   Where "id" is the result of:
 
    ```javascript
    encodeURIComponent("U2FsdGVkX1+OGxBkHRQRnQfK7S4h/QH4PYSdZmH/rgU=")
    ```
 
-2. **Librerías de Encriptación y Desencriptación:**
+2. **Encryption and Decryption Libraries:**
 
-   Utilice la librería CryptoJS para la encriptación y desencriptación de valores. Asegúrese de importar esta librería en su proyecto. A continuación, se muestran las funciones para encriptar y desencriptar:
+   Use the CryptoJS library for the encryption and decryption of values. Make sure to import this library into your project. The following functions are to be used:
 
    ```javascript
    import * as CryptoJS from 'crypto-js';
 
-   secretKey = "PASO EN UN ARCHIVO";
+   secretKey = "STORED IN A FILE";
 
    encrypt(value) {
        return CryptoJS.AES.encrypt(value, this.secretKey.trim()).toString();
@@ -70,29 +70,29 @@ Para garantizar la seguridad del sitio web, tenga en cuenta los siguientes punto
    }
    ```
 
-3. **Semilla de Seguridad:**
+3. **Security Seed:**
 
-   La semilla de seguridad es crucial para la encriptación y desencriptación de mensajes. Asegúrese de mantener esta semilla segura, ya que se utiliza tanto en el query param como en el envío del postMessage. El postMessage enviará un objeto con una respuesta que puede ser de tipo "success" o "error."
+   Carefully manage and maintain the security seed sent to the client, as it serves as the key for encrypting and decrypting messages. It is used for both the query param and the postMessage. Remember that the postMessage will send an object with a "success" or "error" type.
 
-## Parte 3: Ejemplos
+## Part 3: Examples
 
-A continuación, se proporcionan ejemplos de cómo usar el iFrame de Greet Solutions:
+Here are some examples of how to use the Great Solutions iFrame:
 
-- **Invocación del iFrame:**
+- **Invoking the iFrame:**
 
-   Utilice la URL proporcionada con el "Client Token ID" encriptado para invocar el iFrame en su página web de pruebas.
+   Use the provided URL with the encrypted "Client Token ID" to invoke the iFrame on your test web page.
 
-- **Recepción de Respuesta:**
+- **Receiving a Response:**
 
-   Desde la página que llama al iFrame, asegúrese de agregar un listener al evento "message" para recibir el objeto de respuesta. El objeto contendrá el tipo ("success" o "error") y el mensaje encriptado de la respuesta.
+   From the page that calls the iFrame, be sure to add a listener to the "message" event to receive the response object. The object will contain a type ("success" or "error") and the encrypted response message.
 
-Ejemplo de Respuesta:
+Example Response:
 
 ```json
 {
-   "type": "success" o "error",
-   "encryptedMessage": "mensaje encriptado de la respuesta"
+   "type": "success" or "error",
+   "encryptedMessage": "encrypted response message"
 }
 ```
 
-Siguiendo estos pasos, podrá implementar y asegurar correctamente el iFrame de Greet Solutions en su página web.
+By following these steps, you can implement and secure the Great Solutions iFrame on your web page effectively.
