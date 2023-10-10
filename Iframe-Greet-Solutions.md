@@ -6,7 +6,7 @@ Para implementar el iframe proporcionado por Greet Solutions en su página web d
 
 1. **URL de Implementación en iFrame:**
 
-   Utilice la siguiente URL para incrustar el iFrame en su página web de pruebas:
+   Utilice la siguiente URL como ejemplo en una página de ejemplo donde ha sido incrustar el iFrameas:
    
    [https://test-dot-greet-solutions-app.uc.r.appspot.com/test-iframe](https://test-dot-greet-solutions-app.uc.r.appspot.com/test-iframe)
 
